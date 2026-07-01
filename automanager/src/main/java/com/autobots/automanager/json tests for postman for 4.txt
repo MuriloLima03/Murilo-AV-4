@@ -1,0 +1,170 @@
+JSON BODIES FOR POSTMAN
+
+1) Registrar credencial
+
+POST /autenticacao/registrar-credencial
+
+{
+  "nomeUsuario": "joao",
+  "senha": "SenhaSegura123"
+}
+
+{
+  "tipo": "senha",
+  "nomeUsuario": "admin",
+  "senha": "123456"
+}
+
+2) Login
+POST /autenticacao/login
+
+{
+  "nomeUsuario": "joao",
+  "senha": "SenhaSegura123"
+}
+
+exemplo de resposta:
+{
+  "mensagem": "Login realizado com sucesso",
+  "usuarioId": 1,
+  "nomeUsuario": "joao",
+  "token": "eyJhbGciOiJIUzUxMiJ9..."
+}
+
+Use o token retornado para as próximas requisições:
+
+Header
+
+Authorization: Bearer <token>
+
+3) Criar usuário normal (cliente)
+POST /cadastrar-usuario
+
+
+
+{
+  "nome": "João da Silva",
+  "nomeSocial": "João",
+  "perfis": ["ROLE_CLIENTE"],
+  "credencial": {
+    "tipo": "senha",
+    "nomeUsuario": "joaocliente",
+    "senha": "SenhaCliente123"
+  }
+}
+
+Se precisar criar usuário por endpoint de credencial apenas, use o /autenticacao/registrar-credencial antes.
+
+4) Criar veículo
+POST /veiculos
+
+
+
+{
+  "tipo": "CARRO",
+  "modelo": "Fiat Uno",
+  "placa": "ABC1234",
+  "proprietario": {
+    "id": 1
+  }
+}
+
+5) Atualizar veículo
+
+PUT /veiculos/{id}
+
+{
+  "tipo": "CARRO",
+  "modelo": "Fiat Uno Mille",
+  "placa": "ABC1234"
+}
+
+6) Criar venda
+POST /vendas
+
+{
+  "cadastro": "2026-07-01T10:00:00.000+00:00",
+  "identificacao": "VENDA-001",
+  "cliente": { "id": 1 },
+  "funcionario": { "id": 2 },
+  "mercadorias": [
+    { "id": 1 }
+  ],
+  "servicos": [
+    { "id": 1 }
+  ],
+  "veiculo": { "id": 1 }
+}
+
+Postman collection JSON (exemplo)
+
+{
+  "info": {
+    "name": "Automanager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrar credencial",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeUsuario\": \"joao\",\n  \"senha\": \"SenhaSegura123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/autenticacao/registrar-credencial",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["autenticacao", "registrar-credencial"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeUsuario\": \"joao\",\n  \"senha\": \"SenhaSegura123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/autenticacao/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["autenticacao", "login"]
+        }
+      }
+    },
+    {
+      "name": "Criar usuário",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João da Silva\",\n  \"nomeSocial\": \"João\",\n  \"perfis\": [\"CLIENTE\"],\n  \"credencial\": {\n    \"tipo\": \"senha\",\n    \"nomeUsuario\": \"joaocliente\",\n    \"senha\": \"SenhaCliente123\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/cadastrar-usuario",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["cadastrar-usuario"]
+        }
+      }
+    }
+  ]
+}
+
