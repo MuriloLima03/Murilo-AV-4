@@ -36,8 +36,8 @@ public class Venda extends RepresentationModel<Venda> {
 	private Usuario funcionario;
 	@OneToMany(fetch = FetchType.EAGER)
 	private Set<Mercadoria> mercadorias = new HashSet<>();
-	@OneToMany(fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH })
+	@OneToMany(fetch = FetchType.EAGER)
 	private Set<Servico> servicos = new HashSet<>();
-	@OneToOne(fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH })
+	@OneToOne(fetch = FetchType.EAGER)
 	private Veiculo veiculo;
 }
