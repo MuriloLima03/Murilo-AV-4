@@ -1,13 +1,10 @@
 JSON BODIES FOR POSTMAN
 
+Você sabia? o personagem Hong lu do jogo Limbus company é inspirado no livro "O sonho da camara vermelha"
+
 1) Registrar credencial
 
 POST /autenticacao/registrar-credencial
-
-{
-  "nomeUsuario": "joao",
-  "senha": "SenhaSegura123"
-}
 
 {
   "tipo": "senha",
@@ -19,8 +16,9 @@ POST /autenticacao/registrar-credencial
 POST /autenticacao/login
 
 {
-  "nomeUsuario": "joao",
-  "senha": "SenhaSegura123"
+  "tipo": "senha",
+  "nomeUsuario": "admin",
+  "senha": "123456"
 }
 
 exemplo de resposta:
@@ -58,8 +56,6 @@ Se precisar criar usuário por endpoint de credencial apenas, use o /autenticaca
 4) Criar veículo
 POST /veiculos
 
-
-
 {
   "tipo": "CARRO",
   "modelo": "Fiat Uno",
@@ -72,14 +68,35 @@ POST /veiculos
 5) Atualizar veículo
 
 PUT /veiculos/{id}
-
 {
   "tipo": "CARRO",
   "modelo": "Fiat Uno Mille",
   "placa": "ABC1234"
 }
 
-6) Criar venda
+6) criar mercadoria
+
+POST /mercadorias
+{
+  "validade": "2026-12-31T00:00:00.000+00:00",
+  "fabricao": "2026-01-01T00:00:00.000+00:00",
+  "cadastro": "2026-07-02T00:00:00.000+00:00",
+  "nome": "Filtro de óleo",
+  "quantidade": 10,
+  "valor": 35.5,
+  "descricao": "Filtro de óleo para motores 1.0 a 2.0"
+}
+
+7) criar servico
+
+{
+  "nome": "Troca de oleo",
+  "valor": 120.0,
+  "descricao": "ele comprou"
+}
+
+
+8) Criar venda
 POST /vendas
 
 {
@@ -94,77 +111,5 @@ POST /vendas
     { "id": 1 }
   ],
   "veiculo": { "id": 1 }
-}
-
-Postman collection JSON (exemplo)
-
-{
-  "info": {
-    "name": "Automanager API",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "item": [
-    {
-      "name": "Registrar credencial",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nomeUsuario\": \"joao\",\n  \"senha\": \"SenhaSegura123\"\n}"
-        },
-        "url": {
-          "raw": "http://localhost:8080/autenticacao/registrar-credencial",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["autenticacao", "registrar-credencial"]
-        }
-      }
-    },
-    {
-      "name": "Login",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nomeUsuario\": \"joao\",\n  \"senha\": \"SenhaSegura123\"\n}"
-        },
-        "url": {
-          "raw": "http://localhost:8080/autenticacao/login",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["autenticacao", "login"]
-        }
-      }
-    },
-    {
-      "name": "Criar usuário",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{token}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"João da Silva\",\n  \"nomeSocial\": \"João\",\n  \"perfis\": [\"CLIENTE\"],\n  \"credencial\": {\n    \"tipo\": \"senha\",\n    \"nomeUsuario\": \"joaocliente\",\n    \"senha\": \"SenhaCliente123\"\n  }\n}"
-        },
-        "url": {
-          "raw": "http://localhost:8080/cadastrar-usuario",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["cadastrar-usuario"]
-        }
-      }
-    }
-  ]
 }
 
